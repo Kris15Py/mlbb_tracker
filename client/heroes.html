@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог героев — MLBB Tracker</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container main-content">
+    <section class="card" style="margin-bottom: 20px;">
+      <div class="section-header" style="margin-top: 0;">
+        <div>
+          <h1 style="margin: 0 0 6px; font-size: 1.7rem;">Каталог героев MLBB</h1>
+          <p class="text-muted" style="margin: 0;">Выберите роль или введите имя героя для быстрого поиска.</p>
+        </div>
+        <span id="heroes-count-badge" class="badge badge-accent">0 героев</span>
+      </div>
+
+      <div class="tabs" id="role-tabs" style="margin-top: 16px;">
+        <button class="tab-btn active" data-role="" type="button">Все</button>
+        <button class="tab-btn" data-role="Tank" type="button">Tank</button>
+        <button class="tab-btn" data-role="Fighter" type="button">Fighter</button>
+        <button class="tab-btn" data-role="Assassin" type="button">Assassin</button>
+        <button class="tab-btn" data-role="Mage" type="button">Mage</button>
+        <button class="tab-btn" data-role="Marksman" type="button">Marksman</button>
+        <button class="tab-btn" data-role="Support" type="button">Support</button>
+      </div>
+
+      <div class="search-row">
+        <input id="hero-search-input" class="input" type="text" placeholder="Поиск по имени героя (например: Hayabusa, Tigreal)...">
+      </div>
+    </section>
+
+    <div id="heroes-grid" class="grid-auto"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">MLBB Tracker — справочник героев Mobile Legends: Bang Bang.</div>
+  </footer>
+
+  <script type="module" src="./js/heroes.js"></script>
+</body>
+</html>

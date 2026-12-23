@@ -1,0 +1,19 @@
+# Зависимости (восстанавливаются командой npm install)
+node_modules/
+
+# Файлы с секретами и паролями (НИКОГДА не публиковать в Git)
+.env
+.env.local
+.env.*.local
+
+# Локальные папки Postman
+.postman/
+postman/
+
+# Логи отладки
+npm-debug.log*
+*.log
+
+# Системные файлы ОС
+.DS_Store
+Thumbs.db

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль игрока — MLBB Tracker</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container main-content">
+    <!-- Главный переключатель двух независимых источников -->
+    <section class="card" style="margin-bottom: 20px;">
+      <div class="tabs" id="source-tabs" style="margin-bottom: 14px;">
+        <button class="tab-btn active" data-source="ingame" type="button">
+          Внутриигровая статистика MLBB
+        </button>
+        <button class="tab-btn" data-source="skyfacet" type="button">
+          Sky Facet (FACEIT)
+        </button>
+      </div>
+
+      <!-- Поиск для внутриигровой статистики -->
+      <form id="ingame-lookup-form" class="search-row">
+        <input id="ingame-player-id" class="input" type="text" placeholder="Player ID (например: 900000001)">
+        <input id="ingame-server-id" class="input" type="text" placeholder="Server ID (например: 9001)">
+        <button class="btn btn-primary" type="submit">Открыть профиль</button>
+        <a class="btn btn-secondary" href="./player.html?playerId=900000001&serverId=9001">Демо-профиль</a>
+      </form>
+
+      <!-- Поиск для Sky Facet -->
+      <form id="skyfacet-lookup-form" class="search-row" style="display:none;">
+        <input id="skyfacet-nickname-input" class="input" type="text" placeholder="Никнейм на Sky Facet (например: Kris15Py)">
+        <button class="btn btn-primary" type="submit">Найти в Sky Facet</button>
+        <a class="btn btn-secondary" href="./player.html?source=skyfacet&skyNickname=Kris15Py">Пример: Kris15Py</a>
+      </form>
+    </section>
+
+    <!-- Контейнер внутриигровой статистики -->
+    <section id="ingame-section"></section>
+
+    <!-- Контейнер Sky Facet (полностью изолирован) -->
+    <section id="skyfacet-section" style="display:none;"></section>
+  </main>
+
+  <!-- Модальное окно деталей матча -->
+  <div id="match-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;">
+        <h2 id="match-modal-title" style="margin:0;font-size:1.2rem;">Подробности матча</h2>
+        <button id="match-modal-close" class="btn btn-secondary btn-sm" type="button">Закрыть ✕</button>
+      </div>
+      <div id="match-modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">MLBB Tracker — независимые разделы внутриигровой статистики и Sky Facet.</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script type="module" src="./js/player.js"></script>
+</body>
+</html>

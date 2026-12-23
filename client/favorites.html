@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Избранное — MLBB Tracker</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container main-content">
+    <div class="section-header" style="margin-top: 0;">
+      <div>
+        <h1 style="margin: 0 0 6px; font-size: 1.7rem;">Моё избранное</h1>
+        <p class="text-muted" style="margin: 0;">Сохранённые профили игроков и любимые герои.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-secondary btn-sm" href="./player.html">Найти игрока</a>
+        <a class="btn btn-secondary btn-sm" href="./heroes.html">Каталог героев</a>
+      </div>
+    </div>
+
+    <div id="favorites-container"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">MLBB Tracker — личный список избранного (JWT).</div>
+  </footer>
+
+  <script type="module" src="./js/favorites.js"></script>
+</body>
+</html>
