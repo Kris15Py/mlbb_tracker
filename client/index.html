@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLBB Tracker — Статистика Mobile Legends и Sky Facet</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container main-content">
+    <section class="card hero-banner">
+      <h1>MLBB Tracker — Аналитика игроков и героев</h1>
+      <p class="subtitle">
+        Отслеживайте внутриигровую статистику Mobile Legends: Bang Bang (Ranked, Classic, Brawl, MRO),
+        изучайте мету героев и проверяйте независимую статистику FACEIT через Sky Facet.
+      </p>
+
+      <div class="tabs" id="search-mode-tabs">
+        <button class="tab-btn active" data-search-mode="id" type="button">По Player ID и Server ID</button>
+        <button class="tab-btn" data-search-mode="nickname" type="button">По никнейму (MLBB)</button>
+        <button class="tab-btn" data-search-mode="skyfacet" type="button">Sky Facet (FACEIT)</button>
+      </div>
+
+      <form id="home-search-form" class="search-row">
+        <input id="input-player-id" class="input" type="text" placeholder="Player ID (например: 900000001)">
+        <input id="input-server-id" class="input" type="text" placeholder="Server ID (например: 9001)">
+        <input id="input-nickname" class="input" type="text" placeholder="Никнейм (например: Shadow)" style="display:none">
+        <input id="input-sky-nickname" class="input" type="text" placeholder="Никнейм Sky Facet (например: Kris15Py)" style="display:none">
+        <button class="btn btn-primary" type="submit">Найти</button>
+      </form>
+
+      <div id="search-feedback" style="margin-top: 14px;"></div>
+
+      <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="text-muted" style="font-size: 0.85rem;">Быстрые примеры:</span>
+        <a class="badge badge-accent" href="./player.html?playerId=900000001&serverId=9001">Demo_ShadowBlade (900000001/9001)</a>
+        <a class="badge badge-gold" href="./player.html?source=skyfacet&skyNickname=Kris15Py">Kris15Py (Sky Facet)</a>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2 class="section-title">Популярные герои (Топ по Win Rate)</h2>
+      <a class="btn btn-secondary btn-sm" href="./heroes.html">Все герои →</a>
+    </div>
+    <div id="top-heroes-container" class="grid-3"></div>
+
+    <div class="section-header">
+      <h2 class="section-title">Состояние сервисов</h2>
+    </div>
+    <div id="system-status-container" class="grid-2"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      MLBB Tracker — учебный проект (Node.js + Express + PostgreSQL). Внутриигровая статистика и Sky Facet разделены.
+    </div>
+  </footer>
+
+  <script type="module" src="./js/home.js"></script>
+</body>
+</html>
